@@ -24,12 +24,25 @@ footer{text-align:center;padding:2rem 1rem;color:var(--mut)}footer img{width:74p
 figure{margin:.6rem 0}figure img{max-width:100%;border-radius:14px;border:1px solid var(--line)}
 .pager{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.8rem 0}
 #err{display:none;background:#b3261e;color:#fff;padding:.7rem 1rem;text-align:center}
-@media print{header,nav,.noprint,#err{display:none!important}body{background:#fff;color:#000}.printsheet{border:3px double #0d4f42;padding:2rem}}
+#printArea{display:none}
+@media print{header,nav,.noprint,#err{display:none!important}body{background:#fff;color:#000}
+body.printing header,body.printing nav,body.printing main,body.printing footer,body.printing #err{display:none!important}
+body.printing #printArea{display:block}
+#printArea .sheet{border:3px double #0d4f42;border-radius:10px;padding:1.6rem 1.8rem;background:#fff;color:#000}
+#printArea .sheethead{display:flex;align-items:center;gap:1rem;border-bottom:2px solid #c08a2d;padding-bottom:.8rem;margin-bottom:1rem}
+#printArea .sheethead img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+#printArea .sheethead h2{margin:0;color:#0d4f42}
+#printArea .sheetfoot{border-top:2px solid #c08a2d;margin-top:1.2rem;padding-top:.8rem;text-align:center}
+#printArea .card{box-shadow:none;border:1px solid #0d4f42;background:#fff;color:#000;break-inside:avoid}
+#printArea details{border:1px solid #0d4f42;background:#fff;color:#000}
+#printArea .src{color:#8a5a12}
+@page{margin:14mm}}
 </style></head><body>
 <div id="err"></div>
 <header><img id="logo" alt="شعار مخيم العلوم"><div><h1 data-i="title">موسوعة مخيم العلوم</h1><small data-i="by">إعداد أحمد سمير</small></div><div class="sp"></div>
 <button id="langBtn">EN</button><button id="themeBtn" aria-label="الإضاءة">🌙</button><button id="menuBtn" class="primary" data-i="menu">القائمة ☰</button></header>
 <nav id="nav"></nav><main id="app"><p>جارٍ تحميل الموسوعة…</p></main>
+<div id="printArea" aria-hidden="true"></div>
 <footer><img id="logo2" alt=""><p><strong>صدقة جارية على روح والد أحمد سمير وأخيه الكبير، رحمهما الله رحمة واسعة، ونفع بهذه الموسوعة كل طالب علم.</strong></p>
 <p class="mut">فهرس 855 كتابًا، منها 704 قابلة للبحث نصيًا، وبحث وتصفح في 149,653 مقتطفًا مفهرسًا موثقًا بالكتاب والصفحة، و«اختبر معلوماتك» ببنك 4,467 سؤالًا موثقًا. المحتوى الطبي تعليمي وليس استشارة طبية.</p></footer>
 <script src="data/core.js"></script><script>
@@ -37,8 +50,8 @@ window.onerror=function(m){var e=document.getElementById('err');e.style.display=
 const C=window.CORE,REPO='https://github.com/ahmedai80-star/sciencecamp-encyclopedia';
 const SHARD_PARTS={"0": ["data/shard-0-a.js", "data/shard-0-b.js", "data/shard-0-c.js", "data/shard-0-d.js", "data/shard-0-e.js", "data/shard-0-f.js", "data/shard-0-g.js", "data/shard-0-h.js", "data/shard-0-i.js", "data/shard-0-j.js"], "1": ["data/shard-1-a.js", "data/shard-1-b.js", "data/shard-1-c.js", "data/shard-1-d.js", "data/shard-1-e.js"], "2": ["data/shard-2-a.js", "data/shard-2-b.js", "data/shard-2-c.js", "data/shard-2-d.js"], "3": ["data/shard-3-a.js", "data/shard-3-b.js"], "4": ["data/shard-4-a.js", "data/shard-4-b.js"], "5": ["data/shard-5-a.js", "data/shard-5-b.js"], "6": ["data/shard-6-a.js"]};
 let lang='ar',view={name:'home'},loaded={},quizState=null,idxState={q:'',ci:-1,page:0},browseState=null;
-const T={ar:{title:'موسوعة مخيم العلوم',by:'إعداد أحمد سمير',menu:'القائمة ☰',home:'الرئيسية',index:'فهرس الكتب',search:'بحث في نصوص الكتب',quiz:'اختبر معلوماتك',add:'أضف كتابًا',suggest:'اقترح سؤالًا',open:'افتح التصنيف ←',books:'كتابًا',searchable:'قابلًا للبحث في نصوصه',branches:'فروع وحقائق موثقة',source:'المصدر',print:'🖨 طباعة',browse:'تصفح الكتاب',rate:'قيّم هذه المعلومة',images:'صور من الكتب',prev:'السابق',next:'التالي',page:'صفحة',of:'من'},
-en:{title:'Science Camp Encyclopedia',by:'Prepared by Ahmed Samir',menu:'Menu ☰',home:'Home',index:'Book Index',search:'Search Book Texts',quiz:'Test Your Knowledge',add:'Add a Book',suggest:'Suggest a Question',open:'Open Category →',books:'books',searchable:'searchable',branches:'Branches & sourced facts',source:'Source',print:'🖨 Print',browse:'Browse Book',rate:'Rate this fact',images:'Figures from the Books',prev:'Previous',next:'Next',page:'Page',of:'of'}};
+const T={ar:{title:'موسوعة مخيم العلوم',by:'إعداد أحمد سمير',menu:'القائمة ☰',home:'الرئيسية',index:'فهرس الكتب',search:'بحث في نصوص الكتب',quiz:'اختبر معلوماتك',add:'أضف كتابًا',suggest:'اقترح سؤالًا',open:'افتح التصنيف ←',books:'كتابًا',searchable:'قابلًا للبحث في نصوصه',branches:'فروع وحقائق موثقة',source:'المصدر',print:'🖨 طباعة هذه المعلومة',printBranch:'🖨 طباعة الفرع كاملًا',browse:'تصفح الكتاب',rate:'قيّم هذه المعلومة',images:'صور من الكتب',prev:'السابق',next:'التالي',page:'صفحة',of:'من'},
+en:{title:'Science Camp Encyclopedia',by:'Prepared by Ahmed Samir',menu:'Menu ☰',home:'Home',index:'Book Index',search:'Search Book Texts',quiz:'Test Your Knowledge',add:'Add a Book',suggest:'Suggest a Question',open:'Open Category →',books:'books',searchable:'searchable',branches:'Branches & sourced facts',source:'Source',print:'🖨 Print this fact',printBranch:'🖨 Print whole branch',browse:'Browse Book',rate:'Rate this fact',images:'Figures from the Books',prev:'Previous',next:'Next',page:'Page',of:'of'}};
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('#logo').src=C.logo;$('#logo2').src=C.logo;
 function loadScript(src){return loaded[src]||(loaded[src]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error(src));document.head.append(s)}))}
@@ -52,14 +65,24 @@ $('#themeBtn').onclick=()=>{document.body.classList.toggle('dark');try{localStor
 try{if(localStorage.theme==='dark')document.body.classList.add('dark')}catch(e){}
 $('#langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#langBtn').textContent=lang==='ar'?'EN':'عربي';document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T[lang][e.dataset.i]);nav();render()};
 function stars(id){let v=0;try{v=+localStorage['rate-'+id]||0}catch(e){}return `<span class="noprint">${T[lang].rate}: ${[1,2,3,4,5].map(n=>`<button onclick="try{localStorage['rate-${id}']=${n}}catch(e){};render()" aria-label="${n}">${n<=v?'★':'☆'}</button>`).join('')}</span>`}
-function factCard(it,id){return `<div class="card printsheet"><h3>${esc(it.t)}</h3><p>${esc(it.f)}</p><p class="src">${T[lang].source}: «${esc(it.b)}»، صفحة ${it.p} · موسوعة مخيم العلوم</p>${stars(id)} <button class="noprint" onclick="print()">${T[lang].print}</button></div>`}
+function printSheet(html){const pa=$('#printArea');
+ pa.innerHTML=`<div class="sheet"><div class="sheethead"><img src="${C.logo}" alt=""><div><h2>${T[lang].title}</h2><small>${T[lang].by}</small></div></div>${html}<div class="sheetfoot"><p><strong>صدقة جارية على روح والد أحمد سمير وأخيه الكبير، رحمهما الله رحمة واسعة، ونفع بهذه الموسوعة كل طالب علم.</strong></p><p>${T[lang].title} · ${T[lang].by}</p></div></div>`;
+ document.body.classList.add('printing');
+ const done=()=>{document.body.classList.remove('printing');pa.innerHTML='';removeEventListener('afterprint',done)};
+ addEventListener('afterprint',done);setTimeout(()=>{print();setTimeout(done,800)},60)}
+window.printCard=btn=>{const card=btn.closest('.card');if(!card)return;const c=card.cloneNode(true);
+ c.querySelectorAll('button,.noprint').forEach(e=>e.remove());printSheet(c.outerHTML)};
+window.printBranch=btn=>{const d=btn.closest('details');if(!d)return;const c=d.cloneNode(true);
+ c.querySelectorAll('button,.noprint').forEach(e=>e.remove());
+ c.querySelectorAll('details').forEach(e=>e.open=true);c.open=true;printSheet(c.outerHTML)};
+function factCard(it,id){return `<div class="card printsheet"><h3>${esc(it.t)}</h3><p>${esc(it.f)}</p><p class="src">${T[lang].source}: «${esc(it.b)}»، صفحة ${it.p} · موسوعة مخيم العلوم</p>${stars(id)} <button class="noprint" onclick="printCard(this)">${T[lang].print}</button></div>`}
 function branchItems(br){if(!br)return[];if(Array.isArray(br))return br;if(br.items)return br.items;return[]}
 function countFacts(node){if(!node)return 0;let n=(node.items||[]).length;(node.children||[]).forEach(c=>n+=countFacts(c));return n}
 function renderTree(node,path,depth){if(!node)return'';
  const kids=(node.children||[]).map((c,i)=>renderTree(c,path+'-'+i,depth+1)).join('');
  const items=(node.items||[]).length?`<div class="grid">${node.items.map((it,j)=>factCard(it,'t'+path+'-'+j)).join('')}</div>`:'';
  if(depth===0)return kids+items;
- return `<details ${depth===1?'open':''} style="margin-inline-start:${(depth-1)*14}px"><summary>${esc(node.title||'فرع')} <span class="badge">${countFacts(node)}</span></summary>${kids}${items}</details>`}
+ return `<details ${depth===1?'open':''} style="margin-inline-start:${(depth-1)*14}px"><summary>${esc(node.title||'فرع')} <span class="badge">${countFacts(node)}</span> <button class="noprint" onclick="event.preventDefault();event.stopPropagation();printBranch(this)">${T[lang].printBranch}</button></summary>${kids}${items}</details>`}
 function branchGroups(br){if(br&&br.groups)return br.groups;const items=branchItems(br);const g={};items.forEach(it=>{const k=it.g||it.group||'حقائق موثقة';(g[k]=g[k]||[]).push(it)});return Object.keys(g).map(k=>({title:k,items:g[k]}))}
 async function render(){const t=T[lang],a=$('#app');
  try{
@@ -68,7 +91,7 @@ async function render(){const t=T[lang],a=$('#app');
   const branches=await ensureBranches(),images=await ensureImages();if(view.name!=='cat'||view.arg!==i)return;
   const imgs=images.filter(x=>x.cat===i);
   a.innerHTML=`<h2>${esc(C.cats[i])}</h2><p class="mut">${C.counts[i]} ${t.books} · ${C.searchable[i]} ${t.searchable}</p><h3>${t.branches}</h3>`+
-  (branches[i]&&branches[i].children?renderTree(branches[i],''+i,0):branchGroups(branches[i]).map((g,gi)=>`<details ${gi===0?'open':''}><summary>${esc(g.title)} (${g.items.length})</summary><div class="grid">${g.items.map((it,j)=>factCard(it,'b'+i+'-'+gi+'-'+j)).join('')}</div></details>`).join(''))+
+  (branches[i]&&branches[i].children?renderTree(branches[i],''+i,0):branchGroups(branches[i]).map((g,gi)=>`<details ${gi===0?'open':''}><summary>${esc(g.title)} (${g.items.length}) <button class="noprint" onclick="event.preventDefault();event.stopPropagation();printBranch(this)">${T[lang].printBranch}</button></summary><div class="grid">${g.items.map((it,j)=>factCard(it,'b'+i+'-'+gi+'-'+j)).join('')}</div></details>`).join(''))+
   (imgs.length?`<details open><summary>${t.images} (${imgs.length})</summary><div class="grid">${imgs.map(x=>`<figure class="card printsheet"><img loading="lazy" src="${x.src}" alt="${esc(x.title)}"><figcaption><strong>${esc(x.title)}</strong><p class="src">${t.source}: «${esc(x.book)}»، صفحة ${x.page} · موسوعة مخيم العلوم</p></figcaption></figure>`).join('')}</div></details>`:'')+
   `<details><summary>${t.index} (${C.counts[i]})</summary><div id="catbooks"></div></details>
    <details><summary>${t.search}</summary>${searchBox(i)}</details>`;
@@ -118,7 +141,7 @@ window.browse=async bi=>{const b=C.books[bi];$('#app').innerHTML='<p>جارٍ ت
 function renderBrowse(){const{bi,pages,pos}=browseState,b=C.books[bi],x=pages[pos];
  $('#app').innerHTML=`<button onclick="go('index')">→ ${T[lang].index}</button><h2>${esc(b[0])}</h2>
  <p class="mut">تصفح نصي داخل الموسوعة بلا تحميل للكتاب: ${pages.length} صفحة مفهرسة من ${b[3]} صفحة.</p>
- ${x?`<div class="card printsheet"><p class="src">«${esc(b[0])}» · صفحة ${x[1]}</p><p>${esc(x[2])}</p><button class="noprint" onclick="print()">${T[lang].print}</button></div>
+ ${x?`<div class="card printsheet"><p class="src">«${esc(b[0])}» · صفحة ${x[1]}</p><p>${esc(x[2])}</p><button class="noprint" onclick="printCard(this)">${T[lang].print}</button></div>
  <div class="pager noprint"><button ${pos===0?'disabled':''} onclick="browseMove(-1)">${T[lang].prev}</button>
  <span>${pos+1} / ${pages.length}</span><button ${pos>=pages.length-1?'disabled':''} onclick="browseMove(1)">${T[lang].next}</button>
  <input id="jump" type="number" min="1" placeholder="رقم الصفحة" style="width:130px"><button onclick="browseJump()">اذهب</button></div>`:'<p>لا صفحات مفهرسة لهذا الكتاب بعد.</p>'}`}
@@ -131,7 +154,7 @@ window.doSearch=async ci=>{const q=$('#sq').value.trim();if(!q){$('#sres').inner
  try{const idx=ci>=0?[ci]:C.cats.map((_,i)=>i);
  for(const i of idx){const sh=await loadShard(i);for(const x of sh){let sc=0;for(const w of terms)if(x[2].includes(w))sc++;if(sc)res.push([sc,x])}}
  res.sort((a,b)=>b[0]-a[0]);const total=res.length;res=res.slice(0,30);
- $('#sres').innerHTML=(total?`<p class="mut">وُجدت ${total} نتيجة، تُعرض أول ${res.length}.</p>`:'')+(res.length?res.map(([sc,x])=>`<div class="card printsheet"><p>${esc(x[2])}</p><p class="src">${T[lang].source}: «${esc(C.books[x[0]][0])}»، صفحة ${x[1]} · موسوعة مخيم العلوم</p><button onclick="browse(${x[0]})">${T[lang].browse}</button> <button class="noprint" onclick="print()">${T[lang].print}</button></div>`).join(''):'<p>غير موجود في نصوص الكتب المفهرسة.</p>');
+ $('#sres').innerHTML=(total?`<p class="mut">وُجدت ${total} نتيجة، تُعرض أول ${res.length}.</p>`:'')+(res.length?res.map(([sc,x])=>`<div class="card printsheet"><p>${esc(x[2])}</p><p class="src">${T[lang].source}: «${esc(C.books[x[0]][0])}»، صفحة ${x[1]} · موسوعة مخيم العلوم</p><button onclick="browse(${x[0]})">${T[lang].browse}</button> <button class="noprint" onclick="printCard(this)">${T[lang].print}</button></div>`).join(''):'<p>غير موجود في نصوص الكتب المفهرسة.</p>');
  }catch(e){$('#sres').innerHTML='<p>تعذر إتمام البحث، حدّث الصفحة وحاول مرة أخرى.</p>'}};
 async function renderQuiz(){const a=$('#app');
  if(!quizState){a.innerHTML=`<h2>${T[lang].quiz}</h2><p>جارٍ تحميل بنك الأسئلة…</p>`;
