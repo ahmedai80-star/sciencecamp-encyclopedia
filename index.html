@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>موسوعة مخيم العلوم | إعداد أحمد سمير</title><meta name="description" content="موسوعة علمية مجانية من 855 كتابًا، حقائق موثقة بالكتاب والصفحة، صدقة جارية على روح والد أحمد سمير وأخيه الكبير رحمهما الله">
+<title>موسوعة مخيم العلوم | إعداد أحمد سمير</title><meta name="description" content="موسوعة علمية مجانية من 855 كتابًا، حقائق ومقتطفات موثقة بالكتاب والصفحة، صدقة جارية على روح والد أحمد سمير وأخيه الكبير رحمهما الله">
 <style>
 :root{--bg:#f4f1e8;--card:#fffdf7;--ink:#17352e;--mut:#5c6f68;--acc:#0d4f42;--gold:#c08a2d;--line:#ddd3bd}
 body.dark{--bg:#0b2420;--card:#12332c;--ink:#f2ead8;--mut:#b9c6bf;--acc:#7fd1b9;--gold:#e0aa4e;--line:#245047}
@@ -21,36 +21,65 @@ footer{text-align:center;padding:2rem 1rem;color:var(--mut)}footer img{width:74p
 .opt{display:block;width:100%;text-align:start;margin:.45rem 0;border-radius:14px;padding:.8rem}
 .opt.right{background:#1d7a4f;color:#fff}.opt.wrong{background:#b3261e;color:#fff}
 .badge{display:inline-block;background:var(--gold);color:#fff;border-radius:999px;padding:.05rem .7rem;font-size:.85rem}
-@media print{header,nav,.noprint{display:none!important}body{background:#fff;color:#000}.printsheet{border:3px double #0d4f42;padding:2rem}}
+figure{margin:.6rem 0}figure img{max-width:100%;border-radius:14px;border:1px solid var(--line)}
+.pager{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.8rem 0}
+#err{display:none;background:#b3261e;color:#fff;padding:.7rem 1rem;text-align:center}
+@media print{header,nav,.noprint,#err{display:none!important}body{background:#fff;color:#000}.printsheet{border:3px double #0d4f42;padding:2rem}}
 </style></head><body>
+<div id="err"></div>
 <header><img id="logo" alt="شعار مخيم العلوم"><div><h1 data-i="title">موسوعة مخيم العلوم</h1><small data-i="by">إعداد أحمد سمير</small></div><div class="sp"></div>
 <button id="langBtn">EN</button><button id="themeBtn" aria-label="الإضاءة">🌙</button><button id="menuBtn" class="primary" data-i="menu">القائمة ☰</button></header>
-<nav id="nav"></nav><main id="app"></main>
+<nav id="nav"></nav><main id="app"><p>جارٍ تحميل الموسوعة…</p></main>
 <footer><img id="logo2" alt=""><p><strong>صدقة جارية على روح والد أحمد سمير وأخيه الكبير، رحمهما الله رحمة واسعة، ونفع بهذه الموسوعة كل طالب علم.</strong></p>
-<p class="mut">فهرس 855 كتابًا، منها 704 قابلة للبحث نصيًا. بحث المقتطفات في هذه النسخة المستقلة يغطي عينة موزعة من صفحات الكتب (36,247 مقتطفًا موثقًا بالكتاب والصفحة) ليبقى الموقع خفيفًا على الزائر. المحتوى الطبي تعليمي وليس استشارة طبية.</p></footer>
+<p class="mut">فهرس 855 كتابًا، منها 704 قابلة للبحث نصيًا، وبحث وتصفح في 149,653 مقتطفًا مفهرسًا موثقًا بالكتاب والصفحة، و«اختبر معلوماتك» ببنك 4,467 سؤالًا موثقًا. المحتوى الطبي تعليمي وليس استشارة طبية.</p></footer>
 <script src="data/core.js"></script><script>
-const C=window.CORE,REPO='https://github.com/ahmedai80-star/science-camp-encyclopedia';
-let lang='ar',view={name:'home'},loaded={},quizState=null;
-const T={ar:{title:'موسوعة مخيم العلوم',by:'إعداد أحمد سمير',menu:'القائمة ☰',home:'الرئيسية',index:'فهرس الكتب',search:'بحث في نصوص الكتب',quiz:'اختبر معلوماتك',add:'أضف كتابًا',suggest:'اقترح سؤالًا',open:'افتح التصنيف ←',books:'كتابًا',searchable:'قابلًا للبحث في نصوصه',branches:'فروع وحقائق موثقة',source:'المصدر',print:'🖨 طباعة',browse:'تصفح الكتاب',rate:'قيّم هذه المعلومة'},
-en:{title:'Science Camp Encyclopedia',by:'Prepared by Ahmed Samir',menu:'Menu ☰',home:'Home',index:'Book Index',search:'Search Book Texts',quiz:'Test Your Knowledge',add:'Add a Book',suggest:'Suggest a Question',open:'Open Category →',books:'books',searchable:'searchable',branches:'Branches & sourced facts',source:'Source',print:'🖨 Print',browse:'Browse Book',rate:'Rate this fact'}};
-const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+window.onerror=function(m){var e=document.getElementById('err');e.style.display='block';e.textContent='حدث خطأ في التحميل، حدّث الصفحة من فضلك. ('+m+')'};
+const C=window.CORE,REPO='https://github.com/ahmedai80-star/sciencecamp-encyclopedia';
+const SHARD_PARTS={"0": ["data/shard-0-a.js", "data/shard-0-b.js", "data/shard-0-c.js", "data/shard-0-d.js", "data/shard-0-e.js", "data/shard-0-f.js", "data/shard-0-g.js", "data/shard-0-h.js", "data/shard-0-i.js", "data/shard-0-j.js"], "1": ["data/shard-1-a.js", "data/shard-1-b.js", "data/shard-1-c.js", "data/shard-1-d.js", "data/shard-1-e.js"], "2": ["data/shard-2-a.js", "data/shard-2-b.js", "data/shard-2-c.js", "data/shard-2-d.js"], "3": ["data/shard-3-a.js", "data/shard-3-b.js"], "4": ["data/shard-4-a.js", "data/shard-4-b.js"], "5": ["data/shard-5-a.js", "data/shard-5-b.js"], "6": ["data/shard-6-a.js"]};
+let lang='ar',view={name:'home'},loaded={},quizState=null,idxState={q:'',ci:-1,page:0},browseState=null;
+const T={ar:{title:'موسوعة مخيم العلوم',by:'إعداد أحمد سمير',menu:'القائمة ☰',home:'الرئيسية',index:'فهرس الكتب',search:'بحث في نصوص الكتب',quiz:'اختبر معلوماتك',add:'أضف كتابًا',suggest:'اقترح سؤالًا',open:'افتح التصنيف ←',books:'كتابًا',searchable:'قابلًا للبحث في نصوصه',branches:'فروع وحقائق موثقة',source:'المصدر',print:'🖨 طباعة',browse:'تصفح الكتاب',rate:'قيّم هذه المعلومة',images:'صور من الكتب',prev:'السابق',next:'التالي',page:'صفحة',of:'من'},
+en:{title:'Science Camp Encyclopedia',by:'Prepared by Ahmed Samir',menu:'Menu ☰',home:'Home',index:'Book Index',search:'Search Book Texts',quiz:'Test Your Knowledge',add:'Add a Book',suggest:'Suggest a Question',open:'Open Category →',books:'books',searchable:'searchable',branches:'Branches & sourced facts',source:'Source',print:'🖨 Print',browse:'Browse Book',rate:'Rate this fact',images:'Figures from the Books',prev:'Previous',next:'Next',page:'Page',of:'of'}};
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('#logo').src=C.logo;$('#logo2').src=C.logo;
+function loadScript(src){return loaded[src]||(loaded[src]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error(src));document.head.append(s)}))}
+async function ensureBranches(){if(!window.BRANCHES){try{await loadScript('data/branches.js')}catch(e){window.BRANCHES=C.branches}}return window.BRANCHES}
+async function ensureQuiz(){if(!window.QUIZ){try{await loadScript('data/quiz.js')}catch(e){window.QUIZ=C.quiz}}return window.QUIZ}
+async function ensureImages(){if(!window.IMAGES){try{await loadScript('data/images.js')}catch(e){window.IMAGES=[]}}return window.IMAGES}
 function nav(){const t=T[lang];$('#nav').innerHTML=[['home',t.home],['index',t.index],['search',t.search],['quiz',t.quiz],['add',t.add],['suggest',t.suggest]].map(x=>`<button onclick="go('${x[0]}')">${x[1]}</button>`).join('')+C.cats.map((c,i)=>`<button onclick="go('cat',${i})">${esc(c)}</button>`).join('')}
 window.go=(name,arg)=>{view={name,arg};$('#nav').classList.remove('open');render();scrollTo(0,0)};
 $('#menuBtn').onclick=()=>$('#nav').classList.toggle('open');
-$('#themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.theme=document.body.classList.contains('dark')?'dark':'light'};
-if(localStorage.theme==='dark')document.body.classList.add('dark');
+$('#themeBtn').onclick=()=>{document.body.classList.toggle('dark');try{localStorage.theme=document.body.classList.contains('dark')?'dark':'light'}catch(e){}};
+try{if(localStorage.theme==='dark')document.body.classList.add('dark')}catch(e){}
 $('#langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#langBtn').textContent=lang==='ar'?'EN':'عربي';document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T[lang][e.dataset.i]);nav();render()};
-function stars(id){const v=+localStorage['rate-'+id]||0;return `<span class="noprint">${T[lang].rate}: ${[1,2,3,4,5].map(n=>`<button onclick="localStorage['rate-${id}']=${n};render()" aria-label="${n}">${n<=v?'★':'☆'}</button>`).join('')}</span>`}
+function stars(id){let v=0;try{v=+localStorage['rate-'+id]||0}catch(e){}return `<span class="noprint">${T[lang].rate}: ${[1,2,3,4,5].map(n=>`<button onclick="try{localStorage['rate-${id}']=${n}}catch(e){};render()" aria-label="${n}">${n<=v?'★':'☆'}</button>`).join('')}</span>`}
 function factCard(it,id){return `<div class="card printsheet"><h3>${esc(it.t)}</h3><p>${esc(it.f)}</p><p class="src">${T[lang].source}: «${esc(it.b)}»، صفحة ${it.p} · موسوعة مخيم العلوم</p>${stars(id)} <button class="noprint" onclick="print()">${T[lang].print}</button></div>`}
-function render(){const t=T[lang],a=$('#app');
+function branchItems(br){if(!br)return[];if(Array.isArray(br))return br;if(br.items)return br.items;return[]}
+function countFacts(node){if(!node)return 0;let n=(node.items||[]).length;(node.children||[]).forEach(c=>n+=countFacts(c));return n}
+function renderTree(node,path,depth){if(!node)return'';
+ const kids=(node.children||[]).map((c,i)=>renderTree(c,path+'-'+i,depth+1)).join('');
+ const items=(node.items||[]).length?`<div class="grid">${node.items.map((it,j)=>factCard(it,'t'+path+'-'+j)).join('')}</div>`:'';
+ if(depth===0)return kids+items;
+ return `<details ${depth===1?'open':''} style="margin-inline-start:${(depth-1)*14}px"><summary>${esc(node.title||'فرع')} <span class="badge">${countFacts(node)}</span></summary>${kids}${items}</details>`}
+function branchGroups(br){if(br&&br.groups)return br.groups;const items=branchItems(br);const g={};items.forEach(it=>{const k=it.g||it.group||'حقائق موثقة';(g[k]=g[k]||[]).push(it)});return Object.keys(g).map(k=>({title:k,items:g[k]}))}
+async function render(){const t=T[lang],a=$('#app');
+ try{
  if(view.name==='home'){a.innerHTML=`<div class="grid">${C.cats.map((c,i)=>`<div class="card"><h2>${esc(c)}</h2><p><strong>${C.counts[i]}</strong> ${t.books} · ${C.searchable[i]} ${t.searchable}</p><button class="primary" onclick="go('cat',${i})">${t.open}</button></div>`).join('')}</div>`}
- else if(view.name==='cat'){const i=view.arg,br=C.branches[i];a.innerHTML=`<h2>${esc(C.cats[i])}</h2><p class="mut">${C.counts[i]} ${t.books} · ${C.searchable[i]} ${t.searchable}</p>
- <details open><summary>${t.branches}</summary><div class="grid">${br.items.map((it,j)=>factCard(it,'b'+i+'-'+j)).join('')||'<p>—</p>'}</div></details>
- <details><summary>${t.index}</summary>${bookList(i)}</details>
- <details><summary>${t.search}</summary>${searchBox(i)}</details>`}
- else if(view.name==='index'){a.innerHTML=`<h2>${t.index} (855)</h2><input id="fq" placeholder="ابحث بعنوان الكتاب…" oninput="filterBooks()"><select id="fc" onchange="filterBooks()"><option value="-1">كل التصنيفات</option>${C.cats.map((c,i)=>`<option value="${i}">${esc(c)}</option>`).join('')}</select><div id="blist">${bookList(-1)}</div>`}
- else if(view.name==='search'){a.innerHTML=`<h2>${t.search}</h2>${searchBox(-1)}`}
+ else if(view.name==='cat'){const i=view.arg;a.innerHTML=`<h2>${esc(C.cats[i])}</h2><p class="mut">${C.counts[i]} ${t.books} · ${C.searchable[i]} ${t.searchable}</p><p>جارٍ تحميل الفروع…</p>`;
+  const branches=await ensureBranches(),images=await ensureImages();if(view.name!=='cat'||view.arg!==i)return;
+  const imgs=images.filter(x=>x.cat===i);
+  a.innerHTML=`<h2>${esc(C.cats[i])}</h2><p class="mut">${C.counts[i]} ${t.books} · ${C.searchable[i]} ${t.searchable}</p><h3>${t.branches}</h3>`+
+  (branches[i]&&branches[i].children?renderTree(branches[i],''+i,0):branchGroups(branches[i]).map((g,gi)=>`<details ${gi===0?'open':''}><summary>${esc(g.title)} (${g.items.length})</summary><div class="grid">${g.items.map((it,j)=>factCard(it,'b'+i+'-'+gi+'-'+j)).join('')}</div></details>`).join(''))+
+  (imgs.length?`<details open><summary>${t.images} (${imgs.length})</summary><div class="grid">${imgs.map(x=>`<figure class="card printsheet"><img loading="lazy" src="${x.src}" alt="${esc(x.title)}"><figcaption><strong>${esc(x.title)}</strong><p class="src">${t.source}: «${esc(x.book)}»، صفحة ${x.page} · موسوعة مخيم العلوم</p></figcaption></figure>`).join('')}</div></details>`:'')+
+  `<details><summary>${t.index} (${C.counts[i]})</summary><div id="catbooks"></div></details>
+   <details><summary>${t.search}</summary>${searchBox(i)}</details>`;
+  renderBookPage($('#catbooks'),i,'',0)}
+ else if(view.name==='index'){a.innerHTML=`<h2>${t.index} (855)</h2>
+  <input id="fq" placeholder="ابحث بعنوان الكتاب…" value="${esc(idxState.q)}">
+  <select id="fc"><option value="-1">كل التصنيفات</option>${C.cats.map((c,i)=>`<option value="${i}" ${idxState.ci===i?'selected':''}>${esc(c)}</option>`).join('')}</select>
+  <button class="primary" onclick="applyFilter()">بحث في الفهرس</button><div id="blist"></div>`;
+  $('#fq').addEventListener('input',()=>{idxState.q=$('#fq').value;idxState.page=0;renderBookPage($('#blist'),idxState.ci,idxState.q,0)});
+  renderBookPage($('#blist'),idxState.ci,idxState.q,idxState.page)}
+ else if(view.name==='search'){a.innerHTML=`<h2>${t.search}</h2><p class="mut">بحث في 149,653 مقتطفًا مفهرسًا من صفحات الكتب القابلة للبحث، والنتائج موثقة بالكتاب والصفحة.</p>${searchBox(-1)}`}
  else if(view.name==='quiz'){renderQuiz()}
  else if(view.name==='add'){a.innerHTML=`<h2>${t.add}</h2><p>أرسل بيانات الكتاب، وسيُعرض على إدارة الموسوعة (أحمد سمير) للمراجعة والاعتماد قبل إضافته إلى الفهرس. الإرسال يفتح طلبًا معدًّا مسبقًا في مستودع الموسوعة على GitHub.</p>
  <label>عنوان الكتاب<input id="ab_t"></label><label>المؤلف<input id="ab_a"></label><label>التصنيف<select id="ab_c">${C.cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select></label><label>رابط الكتاب<input id="ab_u" placeholder="https://"></label>
@@ -58,36 +87,70 @@ function render(){const t=T[lang],a=$('#app');
  else if(view.name==='suggest'){a.innerHTML=`<h2>${t.suggest}</h2><p>اقترح سؤالًا علميًا ليُضاف بعد مراجعة إدارة الموسوعة واعتماده، بنفس آلية طلبات GitHub.</p>
  <label>السؤال<textarea id="sq_q" rows="3"></textarea></label><label>التصنيف<select id="sq_c">${C.cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select></label>
  <button class="primary" onclick="submitIssue('suggest')">إرسال للمراجعة</button>`}
+ }catch(e){a.innerHTML='<div class="card"><h2>تعذر عرض هذا القسم</h2><p>حدّث الصفحة وحاول مرة أخرى.</p><button class="primary" onclick="location.reload()">تحديث</button></div>'}
 }
+window.applyFilter=()=>{idxState.q=$('#fq').value;idxState.ci=+$('#fc').value;idxState.page=0;renderBookPage($('#blist'),idxState.ci,idxState.q,0)};
 window.submitIssue=k=>{let title,body;
  if(k==='add'){title='أضف كتابًا: '+$('#ab_t').value;body=`عنوان الكتاب: ${$('#ab_t').value}\nالمؤلف: ${$('#ab_a').value}\nالتصنيف: ${$('#ab_c').value}\nالرابط: ${$('#ab_u').value}\n\nيُرجى مراجعة الكتاب واعتماده قبل إضافته إلى فهرس موسوعة مخيم العلوم.`}
  else{title='اقترح سؤالًا: '+$('#sq_q').value.slice(0,80);body=`السؤال المقترح: ${$('#sq_q').value}\nالتصنيف: ${$('#sq_c').value}`}
  open(REPO+'/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body),'_blank')};
-function bookCard(b,i){return `<div class="card"><strong>${esc(b[0])}</strong> <span class="badge">${esc(C.cats[b[1]])}</span><p class="mut">${esc(b[2])} · ${b[3]} صفحة · ${b[4]?'قابل للبحث والتصفح':'قيد المعالجة / المراجعة'}</p>${b[4]?`<button onclick="browse(${i})">${T[lang].browse}</button>`:''}</div>`}
-function bookList(ci){return C.books.map((b,i)=>({b,i})).filter(x=>ci<0||x.b[1]===ci).map(({b,i})=>bookCard(b,i)).join('')}
-window.filterBooks=()=>{const q=$('#fq').value.trim(),ci=+$('#fc').value;$('#blist').innerHTML=C.books.map((b,i)=>({b,i})).filter(x=>(ci<0||x.b[1]===ci)&&(!q||x.b[0].includes(q))).map(({b,i})=>bookCard(b,i)).join('')||'<p>لا نتائج</p>'};
-function loadShard(i){return loaded[i]||(loaded[i]=new Promise((res,rej)=>{const s=document.createElement('script');s.src='data/shard-'+i+'.js';s.onload=()=>res(window.SHARD[i]);s.onerror=rej;document.head.append(s)}))}
-window.browse=async bi=>{const b=C.books[bi],sh=await loadShard(b[1]);const pages=sh.filter(x=>x[0]===bi).sort((x,y)=>x[1]-y[1]);
- $('#app').innerHTML=`<button onclick="go('index')">→ ${T[lang].index}</button><h2>${esc(b[0])}</h2><p class="mut">تصفح نصي داخل الموسوعة بلا تحميل للكتاب: مقتطفات مفهرسة من صفحات موزعة من الكتاب (${pages.length} صفحة معروضة من ${b[3]}).</p>`+
- pages.map(x=>`<div class="card printsheet"><p class="src">«${esc(b[0])}» · صفحة ${x[1]}</p><p>${esc(x[2])}</p><button class="noprint" onclick="print()">${T[lang].print}</button></div>`).join('')};
-function searchBox(ci){return `<input id="sq" placeholder="اكتب كلمة أو سؤالًا علميًا…"><button class="primary" onclick="doSearch(${ci})">بحث</button><div id="sres"></div>`}
-window.doSearch=async ci=>{const q=$('#sq').value.trim();if(!q)return;$('#sres').innerHTML='<p>جارٍ البحث…</p>';
- const terms=q.split(/\s+/).filter(w=>w.length>2);let res=[];
- const idx=ci>=0?[ci]:C.cats.map((_,i)=>i);
+function bookCard(b,i){return `<div class="card"><strong>${esc(b[0])}</strong> <span class="badge">${esc(C.cats[b[1]])}</span><p class="mut">${esc(b[2])} · ${b[3]} صفحة · ${b[4]?'قابل للبحث والتصفح':esc(b[5]||'قيد المعالجة / المراجعة')}</p>${b[4]?`<button onclick="browse(${i})">${T[lang].browse}</button>`:''}</div>`}
+const PAGE_SIZE=40;
+function renderBookPage(el,ci,q,page){if(!el)return;const list=C.books.map((b,i)=>({b,i})).filter(x=>(ci<0||x.b[1]===ci)&&(!q||x.b[0].includes(q.trim())));
+ const pages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));page=Math.min(Math.max(0,page),pages-1);
+ if(ci<0){idxState.page=page}
+ const slice=list.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE);
+ el.innerHTML=`<p class="mut">${list.length} كتابًا · ${T[lang].page} ${page+1} ${T[lang].of} ${pages}</p>`+
+ (slice.map(({b,i})=>bookCard(b,i)).join('')||'<p>لا نتائج مطابقة.</p>')+
+ `<div class="pager noprint"><button ${page===0?'disabled':''} onclick="bookPage(${ci},${page-1})">${T[lang].prev}</button><span>${page+1} / ${pages}</span><button ${page>=pages-1?'disabled':''} onclick="bookPage(${ci},${page+1})">${T[lang].next}</button></div>`;
+ el.dataset.ci=ci;el.dataset.q=q||''}
+window.bookPage=(ci,page)=>{const el=ci<0?$('#blist'):$('#catbooks');renderBookPage(el,ci,el?el.dataset.q||'':'',page);if(el)el.scrollIntoView()};
+async function loadShard(i){const parts=SHARD_PARTS[i]||['data/shard-'+i+'.js'];
+ if(!loaded['shard'+i]){loaded['shard'+i]=(async()=>{window.SHARD=window.SHARD||{};window.SHARD[i]=[];
+  for(const p of parts){const before=window.SHARD[i].length;await loadScript(p);
+   if(window.SHARD_PART&&window.SHARD_PART.length){window.SHARD[i]=window.SHARD[i].concat(window.SHARD_PART);window.SHARD_PART=null}
+   else if(window.SHARD[i].length===before&&Array.isArray(window.SHARD[i])){/* part appended itself */}
+  }return window.SHARD[i]})()}
+ return loaded['shard'+i]}
+window.browse=async bi=>{const b=C.books[bi];$('#app').innerHTML='<p>جارٍ تحميل صفحات الكتاب…</p>';
+ try{const sh=await loadShard(b[1]);const pages=sh.filter(x=>x[0]===bi).sort((x,y)=>x[1]-y[1]);
+ browseState={bi,pages,pos:0};renderBrowse()}catch(e){$('#app').innerHTML='<div class="card">تعذر تحميل صفحات الكتاب، حدّث الصفحة.</div>'}};
+function renderBrowse(){const{bi,pages,pos}=browseState,b=C.books[bi],x=pages[pos];
+ $('#app').innerHTML=`<button onclick="go('index')">→ ${T[lang].index}</button><h2>${esc(b[0])}</h2>
+ <p class="mut">تصفح نصي داخل الموسوعة بلا تحميل للكتاب: ${pages.length} صفحة مفهرسة من ${b[3]} صفحة.</p>
+ ${x?`<div class="card printsheet"><p class="src">«${esc(b[0])}» · صفحة ${x[1]}</p><p>${esc(x[2])}</p><button class="noprint" onclick="print()">${T[lang].print}</button></div>
+ <div class="pager noprint"><button ${pos===0?'disabled':''} onclick="browseMove(-1)">${T[lang].prev}</button>
+ <span>${pos+1} / ${pages.length}</span><button ${pos>=pages.length-1?'disabled':''} onclick="browseMove(1)">${T[lang].next}</button>
+ <input id="jump" type="number" min="1" placeholder="رقم الصفحة" style="width:130px"><button onclick="browseJump()">اذهب</button></div>`:'<p>لا صفحات مفهرسة لهذا الكتاب بعد.</p>'}`}
+window.browseMove=d=>{browseState.pos=Math.min(Math.max(0,browseState.pos+d),browseState.pages.length-1);renderBrowse();scrollTo(0,0)};
+window.browseJump=()=>{const n=+$('#jump').value;let best=0,bd=1e9;browseState.pages.forEach((x,i)=>{const d=Math.abs(x[1]-n);if(d<bd){bd=d;best=i}});browseState.pos=best;renderBrowse()};
+function searchBox(ci){return `<input id="sq" placeholder="اكتب كلمة أو سؤالًا علميًا…" onkeydown="if(event.key==='Enter')doSearch(${ci})"><button class="primary" onclick="doSearch(${ci})">بحث</button><div id="sres"></div>`}
+window.doSearch=async ci=>{const q=$('#sq').value.trim();if(!q){$('#sres').innerHTML='<p>اكتب كلمة للبحث أولًا.</p>';return}
+ const terms=q.replace(/[؟?،,.]/g,' ').split(/\s+/).filter(w=>w.length>2);
+ $('#sres').innerHTML='<p>جارٍ البحث في نصوص الكتب…</p>';let res=[];
+ try{const idx=ci>=0?[ci]:C.cats.map((_,i)=>i);
  for(const i of idx){const sh=await loadShard(i);for(const x of sh){let sc=0;for(const w of terms)if(x[2].includes(w))sc++;if(sc)res.push([sc,x])}}
- res.sort((a,b)=>b[0]-a[0]);res=res.slice(0,30);
- $('#sres').innerHTML=res.length?res.map(([sc,x])=>`<div class="card printsheet"><p>${esc(x[2])}</p><p class="src">${T[lang].source}: «${esc(C.books[x[0]][0])}»، صفحة ${x[1]} · موسوعة مخيم العلوم</p><button onclick="browse(${x[0]})">${T[lang].browse}</button> <button class="noprint" onclick="print()">${T[lang].print}</button></div>`).join(''):'<p>غير موجود في المقتطفات المفهرسة.</p>'};
-function renderQuiz(){const a=$('#app');
- if(!quizState){a.innerHTML=`<h2>${T[lang].quiz}</h2><p>بنك أسئلة موثقة بالمصدر (${C.quiz.length} سؤالًا في هذه النسخة المستقلة)، وإجابتك تظهر لك فورًا صحيحة أم لا مع الشرح والمصدر.</p>
+ res.sort((a,b)=>b[0]-a[0]);const total=res.length;res=res.slice(0,30);
+ $('#sres').innerHTML=(total?`<p class="mut">وُجدت ${total} نتيجة، تُعرض أول ${res.length}.</p>`:'')+(res.length?res.map(([sc,x])=>`<div class="card printsheet"><p>${esc(x[2])}</p><p class="src">${T[lang].source}: «${esc(C.books[x[0]][0])}»، صفحة ${x[1]} · موسوعة مخيم العلوم</p><button onclick="browse(${x[0]})">${T[lang].browse}</button> <button class="noprint" onclick="print()">${T[lang].print}</button></div>`).join(''):'<p>غير موجود في نصوص الكتب المفهرسة.</p>');
+ }catch(e){$('#sres').innerHTML='<p>تعذر إتمام البحث، حدّث الصفحة وحاول مرة أخرى.</p>'}};
+async function renderQuiz(){const a=$('#app');
+ if(!quizState){a.innerHTML=`<h2>${T[lang].quiz}</h2><p>جارٍ تحميل بنك الأسئلة…</p>`;
+  const quiz=await ensureQuiz();if(view.name!=='quiz')return;
+  a.innerHTML=`<h2>${T[lang].quiz}</h2><p>بنك أسئلة موثقة بالمصدر (${quiz.length.toLocaleString('ar-EG')} سؤالًا)، وإجابتك تظهر لك فورًا صحيحة أم لا مع المصدر.</p>
  <select id="qc"><option value="-1">اختبار شامل</option>${C.cats.map((c,i)=>`<option value="${i}">${esc(c)}</option>`).join('')}</select>
+ <select id="qn"><option value="10">10 أسئلة</option><option value="20" selected>20 سؤالًا</option><option value="50">50 سؤالًا</option></select>
  <button class="primary" onclick="startQuiz()">ابدأ الاختبار</button>`;return}
  const q=quizState.list[quizState.i];
- if(!q){a.innerHTML=`<h2>النتيجة: ${quizState.score} / ${quizState.list.length}</h2><button class="primary" onclick="quizState=null;render()">اختبار جديد</button>`;return}
+ if(!q){a.innerHTML=`<h2>النتيجة: ${quizState.score} / ${quizState.list.length}</h2>`+
+  (quizState.mistakes.length?`<h3>مراجعة الأخطاء (${quizState.mistakes.length})</h3>`+quizState.mistakes.map(m=>`<div class="card"><h3>${esc(m.q)}</h3><p>الإجابة الصحيحة: <strong>${esc(m.o[m.a])}</strong></p><p class="src">${T[lang].source}: «${esc(m.b)}»، صفحة ${m.p}</p></div>`).join(''):'<p>أحسنت، بلا أخطاء 🎉</p>')+
+  `<button class="primary" onclick="quizState=null;render()">اختبار جديد</button>`;return}
  a.innerHTML=`<h2>${T[lang].quiz}</h2><p class="mut">السؤال ${quizState.i+1} من ${quizState.list.length} · نقاطك ${quizState.score} · ${esc(C.cats[q.c])}</p><div class="card"><h3>${esc(q.q)}</h3>
  ${q.o.map((o,j)=>`<button class="opt" id="opt${j}" onclick="answer(${j})">${esc(o)}</button>`).join('')}<div id="qfb"></div></div>`}
-window.startQuiz=()=>{const ci=+$('#qc').value;let list=C.quiz.filter(q=>ci<0||q.c===ci).sort(()=>Math.random()-.5).slice(0,20);quizState={list,i:0,score:0};render()};
+window.startQuiz=async()=>{const quiz=await ensureQuiz(),ci=+$('#qc').value,n=+$('#qn').value;
+ let list=quiz.filter(q=>ci<0||q.c===ci).sort(()=>Math.random()-.5).slice(0,n);
+ quizState={list,i:0,score:0,mistakes:[]};render()};
 window.answer=j=>{const q=quizState.list[quizState.i];document.querySelectorAll('.opt').forEach((e,k)=>{e.disabled=true;if(k===q.a)e.classList.add('right');else if(k===j)e.classList.add('wrong')});
- const ok=j===q.a;if(ok)quizState.score++;
- $('#qfb').innerHTML=`<p><strong>${ok?'✅ إجابة صحيحة':'❌ إجابة غير صحيحة، الصحيحة: '+esc(q.o[q.a])}</strong></p><p class="src">${T[lang].source}: «${esc(q.b)}»، صفحة ${q.p}</p><button class="primary" onclick="quizState.i++;render()">السؤال التالي</button>`};
+ const ok=j===q.a;if(ok)quizState.score++;else quizState.mistakes.push(q);
+ $('#qfb').innerHTML=`<p><strong>${ok?'✅ إجابة صحيحة':'❌ إجابة غير صحيحة، الصحيحة: '+esc(q.o[q.a])}</strong></p>${q.e?`<p>${esc(q.e)}</p>`:''}<p class="src">${T[lang].source}: «${esc(q.b)}»، صفحة ${q.p}</p><button class="primary" onclick="quizState.i++;render()">السؤال التالي</button>`};
 nav();render();
 </script></body></html>
